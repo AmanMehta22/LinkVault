@@ -1,0 +1,40 @@
+# Render Blueprint for the user_urlShortner backend.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Secrets are intentionally NOT stored in this file.
+# `sync: false` makes Render prompt for the value in the dashboard.
+# Values for MONGODB_URI, ACCESS_TOKEN_SECRET and REFRESH_TOKEN_SECRET
+# are in your local .env (never commit that file).
+
+services:
+  - type: web
+    name: user-urlshortner-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /users/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: ACCESS_TOKEN_SECRET
+        sync: false
+      - key: ACCESS_TOKEN_EXPIRY
+        value: "1d"
+      - key: REFRESH_TOKEN_SECRET
+        sync: false
+      - key: REFRESH_TOKEN_EXPIRY
+        value: "7d"
+      # Set these after the first deploy, when you know the public URLs.
+      # CORS_ORIGIN = deployed frontend origin, e.g. https://app.example.com
+      # BASE_URL    = this service's URL, e.g. https://user-urlshortner-api.onrender.com
+      - key: CORS_ORIGIN
+        sync: false
+      - key: BASE_URL
+        sync: false
