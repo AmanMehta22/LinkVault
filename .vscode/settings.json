@@ -1,0 +1,7 @@
+{
+  "editor.wordBasedSuggestions": "off",
+  "editor.suggest.showWords": false,
+  "editor.snippetSuggestions": "none",
+  "editor.suggest.showSnippets": false,
+  "javascript.suggest.completeFunctionCalls": false
+}
