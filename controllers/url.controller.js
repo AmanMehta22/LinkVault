@@ -5,7 +5,7 @@ import { normalizeURL } from "../utils/normalizeURL.js";
 import { createShortURL } from "../utils/createShortURL.js";
 
 const buildShortUrlPayload=(req,url,alreadyExists)=>{
-    const baseUrl=process.env.BASE_URL||`${req.protocol}://${req.get("host")}`;
+    const baseUrl=(process.env.BASE_URL||`${req.protocol}://${req.get("host")}`).replace(/\/+$/,"");
     return {
         ...url.toObject(),
         shortUrl:`${baseUrl}/url/redirect/${url.shortId}`,
