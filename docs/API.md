@@ -489,7 +489,11 @@ curl -i -b cookies.txt -X DELETE http://localhost:8000/url/delete/V1StGXR8
   "statusCode": 200,
   "success": true,
   "message": "URL deleted successfully",
-  "data": {}
+  "data": {
+    "shortId": "V1StGXR8",
+    "redirectURL": "https://example.com/a-very-long-url",
+    "deleted": true
+  }
 }
 ```
 

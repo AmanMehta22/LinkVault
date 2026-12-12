@@ -125,14 +125,18 @@ const getUserURLs=async(req,res)=>{
 const deleteURL=async(req,res)=>{
     const {shortId}=req.params;
 
-    const url=await UrlModel.findOneAndDelete({
+    const deletedURL=await UrlModel.findOneAndDelete({
         shortId,
         createdBy:req.user._id
     })
 
-    if(!url)throw new ApiError(404,"URL not found");
+    if(!deletedURL)throw new ApiError(404,"URL not found");
 
-    return res.status(200).json(new ApiResponse(200,{},"URL deleted successfully"))
+    return res.status(200).json(new ApiResponse(200,{
+        shortId: deletedURL.shortId,
+        redirectURL: deletedURL.redirectURL,
+        deleted: true
+    },"URL deleted successfully"))
 }
 
 
