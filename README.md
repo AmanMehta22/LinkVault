@@ -200,7 +200,7 @@ Full request/response reference: **[docs/API.md](docs/API.md)**.
 ## Project structure
 
 ```
-user_urlShortner/
+LinkVault/
 ├── controllers/
 │   ├── user.controller.js      # register, login, refresh, logout, current user, health
 │   └── url.controller.js       # create, list, redirect, analytics, delete
@@ -241,8 +241,8 @@ user_urlShortner/
 ### 1. Clone and install
 
 ```bash
-git clone <repository-url>
-cd user_urlShortner
+git clone https://github.com/AmanMehta22/LinkVault.git
+cd LinkVault
 npm ci
 ```
 
