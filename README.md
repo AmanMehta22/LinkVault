@@ -10,13 +10,17 @@ Node.js · Express 5 · MongoDB Atlas · JWT authentication
 [![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)](https://expressjs.com)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
 [![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)](https://jwt.io)
+[![Live API](https://img.shields.io/badge/Live%20API-Render-46E3B7?logo=render&logoColor=white)](https://linkvault-yerp.onrender.com/users/health)
 [![License](https://img.shields.io/badge/License-ISC-blue.svg)](package.json)
 
-[Overview](#overview) · [How it works](#how-it-works) · [Tech stack](#tech-stack) · [API routes](#api-routes) · [Quick start](#quick-start) · [Docs](docs/API.md)
+[Live API](https://linkvault-yerp.onrender.com/users/health) · [Overview](#overview) · [How it works](#how-it-works) · [Tech stack](#tech-stack) · [API routes](#api-routes) · [Quick start](#quick-start) · [Docs](docs/API.md)
 
 </div>
 
 ---
+
+> **Live API:** **[linkvault-yerp.onrender.com](https://linkvault-yerp.onrender.com/users/health)**
+> Hosted on Render. The free instance may take up to a minute to wake up after inactivity.
 
 ## Overview
 
@@ -145,7 +149,7 @@ The redirect and the counter update happen in a single atomic database operation
 
 ## API routes
 
-Base URL: `http://localhost:8000` (local). API responses are JSON; the redirect returns `302` with a `Location` header and no body.
+Base URL: `http://localhost:8000` locally, or `https://linkvault-yerp.onrender.com` for the deployed API. API responses are JSON; the redirect returns `302` with a `Location` header and no body.
 
 ### Users
 
@@ -319,7 +323,10 @@ curl http://localhost:8000/users/health
 > On Windows PowerShell, use `curl.exe` — the bare `curl` alias maps to `Invoke-WebRequest`, which does not accept these flags.
 
 ```bash
+# Local
 API=http://localhost:8000
+# Deployed
+# API=https://linkvault-yerp.onrender.com
 
 # 1. Register — saves the auth cookies
 curl -i -c cookies.txt -X POST "$API/users/registerUser" \
@@ -363,6 +370,8 @@ The create response contains the link and its public URL:
 ---
 
 ## Deployment
+
+The API is live at **[linkvault-yerp.onrender.com](https://linkvault-yerp.onrender.com/users/health)**.
 
 The repository includes a **Render Blueprint** (`render.yaml`):
 

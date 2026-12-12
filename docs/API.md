@@ -1,6 +1,6 @@
 # API Reference
 
-Base URL: `http://localhost:8000` (local) or your deployed origin.
+Base URL: `http://localhost:8000` locally, or `https://linkvault-yerp.onrender.com` for the deployed API.
 
 All request and response bodies are JSON (`Content-Type: application/json`).
 
