@@ -122,7 +122,7 @@ const logOutCurrentUser=async(req,res)=>{
             }
         },
         {
-            new:true
+            returnDocument:"after"
         }
     )
     return res.status(200)
