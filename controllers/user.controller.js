@@ -2,6 +2,7 @@ import { User } from "../models/user.model.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import jwt from "jsonwebtoken";
+import { validateMail } from "../utils/mailValidate.js";
 
 const generateAccessAndRefreshToken=async function(userId){
     const user=await User.findById(userId);
@@ -33,7 +34,7 @@ const registerUser=async(req,res)=>{
 
     
     const normalizedUsername=username.trim().toLowerCase();
-    const normalizedEmail=email.trim().toLowerCase();
+    const normalizedEmail=validateMail(email);
 
     const existedUser=await User.findOne({
         $or:[{username:normalizedUsername},{email:normalizedEmail}]
@@ -59,6 +60,9 @@ const registerUser=async(req,res)=>{
         if(err?.code===11000){
             throw new ApiError(409,"user already exist");
         }
+        if(err?.name==="ValidationError"){
+            throw new ApiError(400,Object.values(err.errors)[0]?.message||"Validation failed");
+        }
         throw err;
     }
     const {accessToken,refreshToken}=await generateAccessAndRefreshToken(user._id);
@@ -78,27 +82,19 @@ const registerUser=async(req,res)=>{
 
 const loginUser=async(req,res)=>{
     const {username,email,password}=req.body
-    if(!username&&!email){
-        throw new ApiError(400,"username or email is required");
-    }
-    if (email && username) {
-        throw new ApiError(400, "Provide either username or email");
-    }
+    
+    if((!username&&!email)||(username&&email))throw new ApiError(400,"Provide either username or email");
+    
+    if(username!==undefined&&(typeof username!=="string"||!username.trim()))throw new ApiError(400,"Invalid Username");
+
     if(typeof password!=="string"||!password)throw new ApiError(400,"password is mandatory");
    
-    const identifier = (email || username)
+    const identifier = email ? validateMail(email) : username.trim().toLowerCase();
     
-    if(typeof(identifier)!=="string"||!identifier.trim()){
-        throw new ApiError(400,"Valid username or email is required");
-    }
-    const normalizedIdentifier=identifier.trim().toLowerCase();
+    const normalizedIdentifier=identifier.trim();
 
-    const user=await User.findOne({
-        $or:[
-            {email:normalizedIdentifier},
-            {username:normalizedIdentifier}
-        ]
-    })
+    const user=email?await User.findOne({email:normalizedIdentifier}):await User.findOne({username:normalizedIdentifier})
+    
     if(!user||!(await user.isPasswordCorrect(password))){
         throw new ApiError(401,"Invalid username/email or password")
     }

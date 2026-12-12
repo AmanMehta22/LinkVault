@@ -137,9 +137,11 @@ Creates an account and starts a session. Sends both auth cookies.
 | Field | Type | Rules |
 |---|---|---|
 | `fullName` | string | Required, trimmed |
-| `username` | string | Required, unique, lowercased |
-| `email` | string | Required, unique, lowercased |
+| `username` | string | Required, unique, trimmed, lowercased |
+| `email` | string | Required, valid email format (max 254 characters), unique, trimmed, lowercased |
 | `password` | string | Required, at least 8 characters |
+
+`username` and `email` are trimmed and lowercased before the duplicate check. `email` must contain a local part, an `@`, and a dotted domain.
 
 ```bash
 curl -i -c cookies.txt -X POST http://localhost:8000/users/registerUser \
@@ -177,6 +179,8 @@ Errors
 | Status | Message |
 |---|---|
 | `400` | `All fields are required` |
+| `400` | `Invalid Mail` |
+| `400` | `Email is too long` |
 | `400` | `Password must be at least 8 characters` |
 | `409` | `user already exist` |
 
@@ -186,7 +190,7 @@ Errors
 
 ### `POST /users/loginUser`
 
-Accepts **either** `email` **or** `username`, plus `password`.
+Accepts **either** `email` **or** `username`, plus `password`. The identifier is trimmed and lowercased before lookup. When `email` is supplied, its format is validated first, so a malformed address returns `400` instead of `401`.
 
 ```bash
 curl -i -c cookies.txt -X POST http://localhost:8000/users/loginUser \
@@ -216,10 +220,12 @@ Errors
 
 | Status | Message |
 |---|---|
-| `400` | `username or email is required` |
 | `400` | `Provide either username or email` |
+| `400` | `Invalid Username` |
 | `400` | `password is mandatory` |
-| `400` | `Valid username or email is required` |
+| `400` | `Enter a valid mail` |
+| `400` | `Invalid Mail` |
+| `400` | `Email is too long` |
 | `401` | `Invalid username/email or password` |
 
 ---
@@ -500,7 +506,7 @@ Errors: `401 Invalid access token`, `404 URL not found`.
 | `_id` | ObjectId | Primary key |
 | `fullName` | string | Required |
 | `username` | string | Required, unique, lowercase |
-| `email` | string | Required, unique, lowercase |
+| `email` | string | Required, unique, lowercase, valid format, max 254 characters |
 | `password` | string | bcrypt hash, never serialised |
 | `refreshToken` | string \| null | Current refresh token, never serialised |
 | `createdAt`, `updatedAt` | Date | Automatic timestamps |

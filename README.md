@@ -216,6 +216,7 @@ LinkVault/
 │   ├── ApiError.js             # operational error with status code
 │   ├── ApiResponse.js          # success envelope
 │   ├── createShortURL.js       # nanoid + collision retry
+│   ├── mailValidate.js         # email normalisation and validation
 │   └── normalizeURL.js         # scheme allowlist and URL normalisation
 ├── docs/
 │   ├── API.md                  # endpoint reference
