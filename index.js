@@ -6,6 +6,7 @@ import { userRouter } from "./routes/user.router.js"
 import { urlRouter } from "./routes/url.router.js"
 import { ApiError } from "./utils/ApiError.js"
 import cors from "cors"
+import { health } from "./controllers/user.controller.js"
 
 dotenv.config()
 
@@ -39,6 +40,7 @@ app.use((req,res,next)=>{
 })
 app.use("/users",userRouter)
 app.use("/url",urlRouter)
+app.get("/health",health)
 
 //for the invalid url , url which are not defined 
 app.use((req, res, next) => {
