@@ -13,7 +13,7 @@ Node.js · Express 5 · MongoDB Atlas · JWT authentication
 [![Live API](https://img.shields.io/badge/Live%20API-Render-46E3B7?logo=render&logoColor=white)](https://linkvault-yerp.onrender.com/users/health)
 [![License](https://img.shields.io/badge/License-ISC-blue.svg)](package.json)
 
-[Live API](https://linkvault-yerp.onrender.com/users/health) · [Overview](#overview) · [How it works](#how-it-works) · [Tech stack](#tech-stack) · [API routes](#api-routes) · [Quick start](#quick-start) · [Docs](docs/API.md)
+[Live API](https://linkvault-yerp.onrender.com/users/health) · [Overview](#overview) · [How it works](#how-it-works) · [Tech stack](#tech-stack) · [Load testing](#load-testing) · [API routes](#api-routes) · [Quick start](#quick-start) · [Docs](docs/API.md)
 
 </div>
 
@@ -147,6 +147,30 @@ The redirect and the counter update happen in a single atomic database operation
 
 ---
 
+## Load testing
+
+A **Postman performance run** drove the deployed API for two minutes with one virtual user repeating the complete journey: register → login → profile → create link → redirect → list links → analytics → delete → logout → health.
+
+| Metric | Result |
+|---|---|
+| Virtual users · duration | 1 · 2 minutes (fixed profile) |
+| Total requests | **108** (≈11 full journeys) |
+| Throughput | 0.89 req/s |
+| Average response time | **913 ms** |
+| P90 · P95 · P99 | 1,557 ms · 1,662 ms · 1,872 ms |
+| Error rate · failure rate | **0.00% · 0.00%** |
+| Peak CPU · memory | 51.1% · 94.0% |
+
+![Postman load test summary — 108 requests, 0.89 requests per second, 913 ms average response time, zero errors and zero failures](docs/assets/load-test.png)
+
+*Postman run #37 against the Render deployment: 10 endpoints, 108 requests, no errors.*
+
+Every endpoint responded successfully for the whole run. `POST /users/loginUser` is the slowest step at **1,724 ms** (bcrypt comparison plus network time to the free Render instance), while `GET /users/health` is the fastest at **363 ms**. The remaining endpoints — register, profile, link creation, redirect, listing, analytics, delete and logout — average between **681 ms and 1,068 ms**.
+
+> This is a **stability check at one concurrent user**, not a capacity benchmark. Timings include the round trip to Render's free tier, including cold starts; multiple simultaneous users would need a larger instance and a dedicated multi-user scenario.
+
+---
+
 ## API routes
 
 Base URL: `http://localhost:8000` locally, or `https://linkvault-yerp.onrender.com` for the deployed API. API responses are JSON; the redirect returns `302` with a `Location` header and no body.
@@ -224,7 +248,9 @@ LinkVault/
 │   └── normalizeURL.js         # scheme allowlist and URL normalisation
 ├── docs/
 │   ├── API.md                  # endpoint reference
-│   └── DEPLOYMENT.md           # host configuration and go-live checklist
+│   ├── DEPLOYMENT.md           # host configuration and go-live checklist
+│   └── assets/
+│       └── load-test.png       # Postman single-user load test report
 ├── dbConnection.js             # Mongoose connection
 ├── index.js                    # app wiring, CORS, error handling, boot
 ├── render.yaml                 # Render Blueprint
