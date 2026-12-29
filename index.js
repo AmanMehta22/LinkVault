@@ -38,8 +38,8 @@ app.use((req,res,next)=>{
     req.body??={};
     next()
 })
-app.use("/users",userRouter)
-app.use("/url",urlRouter)
+app.use("/",userRouter)
+app.use("/",urlRouter)
 app.get("/health",health)
 
 //for the invalid url , url which are not defined 
