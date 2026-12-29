@@ -6,7 +6,7 @@ const router=Router()
 
 router.post("/generateShortId",verifyUser,generateShortUrl)
 router.get('/getUserURLs',verifyUser,getUserURLs)
-router.get("/redirect/:shortId",redirectURL);
+router.get("/:shortId",redirectURL);
 router.delete("/delete/:shortId",verifyUser,deleteURL)
 router.get("/analytics/:shortId",verifyUser,getURLAnalytics)
 
